@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0d0d12;
+  --color-card: #222228;
+  --color-primary: #5c4dff;
+  --color-primary-hover: #4a3cce;
+  --color-secondary: #2b2b36;
+  --color-accent: #ff4d6d;
+  --color-muted: #a1a1aa;
+  --color-foreground: #ffffff;
+  
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased min-h-screen;
+  }
+}
+
+@layer components {
+  .clean-card {
+    @apply bg-card rounded-[2rem] shadow-lg border-none transition-transform duration-300;
+  }
+  
+  .interactive-card {
+    @apply bg-card rounded-3xl shadow-lg border-none transition-all duration-300 cursor-pointer;
+  }
+  
+  .interactive-card:hover {
+    @apply transform -translate-y-1 shadow-2xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-2xl transition-colors gap-2 border-none cursor-pointer;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-primary-hover;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-white;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-[#363644];
+  }
+
+  .input-field {
+    @apply w-full px-5 py-4 bg-secondary border border-transparent rounded-2xl text-sm transition-all text-white outline-none;
+  }
+  
+  .input-field:focus {
+    @apply border-primary ring-2 ring-primary/20;
+  }
+  
+  .indicator-live {
+    @apply w-2.5 h-2.5 rounded-full bg-accent inline-block animate-pulse;
+  }
+}
+
+/* Custom Scrollbar to match dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-secondary rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted;
+}
